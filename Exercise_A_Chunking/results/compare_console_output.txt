@@ -1,0 +1,19 @@
+Loaded 30 documents, 577,827 cleaned characters
+
+Running recursive ...
+  753 chunks in 0.0s -> results\all_files\recursive.json
+Running structure ...
+  524 chunks in 0.0s -> results\all_files\structure.json
+Running semantic ...
+  221 chunks in 332.8s -> results\all_files\semantic.json
+Running structure_recursive ...
+  949 chunks in 0.0s -> results\all_files\structure_recursive.json
+
+| Method | Settings | Chunks | Avg | Median | Min | Max | Overlap | Dup. text % | Heading metadata % | Starts at heading % | Starts mid-sentence % | Broken code block % | Tiny <100 % | Oversized >2000 % | Runtime s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| recursive | 1000 chars, 100 overlap | 753 | 784 | 855 | 3 | 1000 | 100 | 2.2 | 0.0 | 25.1 | 2.8 | 1.3 | 0.4 | 0.0 | 0.0 |
+| structure | split on H1-H4, no size cap | 524 | 1101 | 732 | 76 | 12472 | 0 | -0.2 | 100.0 | 94.3 | 0.0 | 0.0 | 0.8 | 12.8 | 0.0 |
+| semantic | bge-small, 95th percentile breakpoint | 221 | 2604 | 1949 | 2 | 13240 | 0 | -0.4 | 0.0 | 7.2 | 0.5 | 0.0 | 5.4 | 49.8 | 332.8 |
+| structure_recursive | H1-H4, then 1000-char cap, 100 overlap | 949 | 615 | 637 | 3 | 1000 | 100 | 1.0 | 100.0 | 52.3 | 2.1 | 1.1 | 1.8 | 0.0 | 0.0 |
+
+Saved results/summary.md and results/summary.json

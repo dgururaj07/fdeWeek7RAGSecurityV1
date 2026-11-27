@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise A: Chunking comparison on 30 Kubernetes docs</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#fff;--page:#f9f9f9;--text-primary:#191919;--text-secondary:#666;
+ --grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--series-1:#257de0;--zone:rgba(220,60,61,.07);
+ --critical:#dc3c3d;--good:#006c10;--good-bg:rgba(10,172,35,.10);--bad-bg:rgba(220,60,61,.08);--code:#f3f3f3;
+ --rec:rgba(37,125,224,.08)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+ --surface-1:#191919;--page:#0b0b0b;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;
+ --border:rgba(255,255,255,.10);--series-1:#338ced;--zone:rgba(235,98,99,.10);--critical:#eb6263;--good:#53c556;
+ --good-bg:rgba(83,197,86,.10);--bad-bg:rgba(235,98,99,.10);--code:#222;--rec:rgba(51,140,237,.12)}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#191919;--page:#0b0b0b;--text-primary:#efefef;
+ --text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--series-1:#338ced;
+ --zone:rgba(235,98,99,.10);--critical:#eb6263;--good:#53c556;--good-bg:rgba(83,197,86,.10);
+ --bad-bg:rgba(235,98,99,.10);--code:#222;--rec:rgba(51,140,237,.12)}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text-primary);
+ min-height:100vh;padding:40px 24px 80px}
+main{max-width:1180px;margin:0 auto}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px} h2{font-size:20px;margin:48px 0 12px}
+h3{font-size:17px;margin:28px 0 10px} h4{font-size:15px;margin:0}
+.sub,.note{color:var(--text-secondary)} .note{font-size:13px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.table-wrap{overflow-x:auto;background:var(--surface-1);border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 7px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+thead th{color:var(--text-secondary);font-weight:600;vertical-align:bottom;white-space:normal;min-width:52px}
+tbody th,thead th:first-child,td.settings,thead th:nth-child(2){text-align:left}
+tbody th{white-space:normal;min-width:120px}
+td.settings{color:var(--text-secondary);white-space:normal;min-width:130px;font-size:12px}
+tr.rec{background:var(--rec)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;margin-left:6px;
+ border:1px solid var(--series-1);color:var(--text-primary)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+figure.hist{margin:0;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 12px 4px}
+figure.hist.rec{outline:2px solid var(--series-1);outline-offset:-1px}
+figcaption{font-weight:600;display:flex;justify-content:space-between} figcaption span{color:var(--text-secondary);font-weight:400}
+svg{width:100%;height:auto;display:block}
+.bar{fill:var(--series-1)} .hit{fill:transparent;cursor:default} .hit:hover{fill:var(--border)}
+.grid{stroke:var(--grid);stroke-width:1} .axis{stroke:var(--axis);stroke-width:1}
+.tick{fill:var(--text-secondary);font-size:11px;font-variant-numeric:tabular-nums}
+.zone{fill:var(--zone)} .limit{stroke:var(--critical);stroke-dasharray:3 3}
+.zone-label{fill:var(--text-secondary);font-size:11px}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);
+ box-shadow:0 4px 14px rgba(0,0,0,.15);padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .08s}
+.example{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0}
+.example header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.badge.good{background:var(--good-bg);color:var(--good)} .badge.bad{background:var(--bad-bg);color:var(--critical)}
+.why{margin:8px 0 10px;color:var(--text-secondary);font-size:14px}
+.boundary{display:grid;grid-template-columns:1fr 34px 1fr;align-items:stretch}
+.cut{display:flex;align-items:center;justify-content:center;position:relative}
+.cut::before{content:"";position:absolute;top:0;bottom:0;border-left:2px dashed var(--critical)}
+.cut span{position:relative;background:var(--surface-1);color:var(--critical);font-size:11px;padding:3px 0;writing-mode:vertical-rl}
+.pane{min-width:0}
+.tag{display:block;font-size:12px;font-weight:600} .path{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px}
+pre{margin:0;background:var(--code);border-radius:6px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace;
+ white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto}
+.more{font-size:12px;color:var(--text-secondary);margin:6px 0 0}
+.findings li{margin:6px 0}
+.rec-box{border-left:4px solid var(--series-1)}
+code{font:13px ui-monospace,Consolas,monospace}
+@media (max-width:700px){.boundary{grid-template-columns:1fr} .cut{height:26px} .cut::before{top:50%;bottom:auto;left:0;right:0;
+ border-left:0;border-top:2px dashed var(--critical)} .cut span{writing-mode:horizontal-tb;padding:0 6px}}
+</style></head>
+<body><div class="viz-root"><main>
+<h1>Exercise A: Chunking comparison</h1>
+<p class="sub">30 Kubernetes docs (kubernetes/website, <code>content/en/docs/concepts</code>,
+CC BY 4.0) · 577,827 characters after cleaning · every method chunks the same cleaned text.
+Sizes are characters, not tokens.</p>
+
+<h2>Comparison</h2>
+<div class='table-wrap'><table><thead><tr><th>Method</th><th>Settings</th><th>Chunks</th><th>Avg</th><th>Median</th><th>Min</th><th>Max</th><th>Overlap</th><th>Heading metadata</th><th>Starts at heading</th><th>Starts mid-sentence</th><th>Broken code block</th><th>Tiny &lt;100</th><th>Oversized &gt;2000</th><th>Runtime (s)</th></tr></thead><tbody><tr><th scope='row'>Recursive</th><td class='settings'>1000 chars, 100 overlap</td><td>753</td><td>784</td><td>855</td><td>3</td><td>1,000</td><td>100</td><td>0.0%</td><td>25.1%</td><td>2.8%</td><td>1.3%</td><td>0.4%</td><td>0.0%</td><td>0.0</td></tr><tr><th scope='row'>Structure-aware</th><td class='settings'>split on H1-H4, no size cap</td><td>524</td><td>1,101</td><td>732</td><td>76</td><td>12,472</td><td>0</td><td>100.0%</td><td>94.3%</td><td>0.0%</td><td>0.0%</td><td>0.8%</td><td>12.8%</td><td>0.0</td></tr><tr><th scope='row'>Semantic</th><td class='settings'>bge-small, 95th percentile breakpoint</td><td>221</td><td>2,604</td><td>1,949</td><td>2</td><td>13,240</td><td>0</td><td>0.0%</td><td>7.2%</td><td>0.5%</td><td>0.0%</td><td>5.4%</td><td>49.8%</td><td>332.8</td></tr><tr class='rec'><th scope='row'>Structure + recursive cap <span class=pill>recommended</span></th><td class='settings'>H1-H4, then 1000-char cap, 100 overlap</td><td>949</td><td>615</td><td>637</td><td>3</td><td>1,000</td><td>100</td><td>100.0%</td><td>52.3%</td><td>2.1%</td><td>1.1%</td><td>1.8%</td><td>0.0%</td><td>0.0</td></tr></tbody></table></div>
+<p class="note">Fixed-size chunking was not run (the assignment requires 3 of 4 methods).
+Overlap is the configured value; heading metadata means the chunk carries a path such as
+<code>Deployments &gt; Use Case</code>. Definitions are listed at the end of the page.</p>
+
+<h2>Chunk size distribution</h2>
+<p class="sub">Share of each method's chunks per size band. Shaded zone: over 2,000 characters (~512 tokens),
+where <code>BAAI/bge-small-en-v1.5</code> truncates input, so the rest of the chunk is never embedded.</p>
+<div class="grid-2"><figure class='hist'><figcaption>Recursive<span>753 chunks</span></figcaption><svg viewBox='0 0 460 220' role='img' aria-label='Recursive chunk size distribution'><rect class='zone' x='326.6' y='14' width='125.4' height='154'/><line class='limit' x1='326.6' x2='326.6' y1='14' y2='168'/><text class='zone-label' x='331.6' y='25'>&gt;512 tokens: 0 chunks</text><line class='grid' x1='34' x2='452' y1='168.0' y2='168.0'/><text class='tick' x='28' y='172.0' text-anchor='end'>0%</text><line class='grid' x1='34' x2='452' y1='124.0' y2='124.0'/><text class='tick' x='28' y='128.0' text-anchor='end'>20%</text><line class='grid' x1='34' x2='452' y1='80.0' y2='80.0'/><text class='tick' x='28' y='84.0' text-anchor='end'>40%</text><line class='grid' x1='34' x2='452' y1='36.0' y2='36.0'/><text class='tick' x='28' y='40.0' text-anchor='end'>60%</text><line class='axis' x1='34' x2='452' y1='168' y2='168'/><path class='bar' d='M35.0,168.0 V167.6 Q35.0,167.1 35.4,167.1 H74.4 Q74.8,167.1 74.8,167.6 V168.0 Z'/><rect class='hit' x='34.0' y='14' width='41.8' height='154' data-tip='Recursive · 0–100 chars: 3 chunks (0.4%)'><title>Recursive · 0–100 chars: 3 chunks (0.4%)</title></rect><path class='bar' d='M76.8,168.0 V164.1 Q76.8,160.1 80.7,160.1 H112.7 Q116.6,160.1 116.6,164.1 V168.0 Z'/><rect class='hit' x='75.8' y='14' width='41.8' height='154' data-tip='Recursive · 100–250 chars: 27 chunks (3.6%)'><title>Recursive · 100–250 chars: 27 chunks (3.6%)</title></rect><path class='bar' d='M118.6,168.0 V158.0 Q118.6,154.0 122.6,154.0 H154.4 Q158.4,154.0 158.4,158.0 V168.0 Z'/><rect class='hit' x='117.6' y='14' width='41.8' height='154' data-tip='Recursive · 250–500 chars: 48 chunks (6.4%)'><title>Recursive · 250–500 chars: 48 chunks (6.4%)</title></rect><path class='bar' d='M160.4,168.0 V127.6 Q160.4,123.6 164.4,123.6 H196.2 Q200.2,123.6 200.2,127.6 V168.0 Z'/><rect class='hit' x='159.4' y='14' width='41.8' height='154' data-tip='Recursive · 500–750 chars: 152 chunks (20.2%)'><title>Recursive · 500–750 chars: 152 chunks (20.2%)</title></rect><path class='bar' d='M202.2,168.0 V19.8 Q202.2,15.8 206.2,15.8 H238.0 Q242.0,15.8 242.0,19.8 V168.0 Z'/><rect class='hit' x='201.2' y='14' width='41.8' height='154' data-tip='Recursive · 750–1,000 chars: 521 chunks (69.2%)'><title>Recursive · 750–1,000 chars: 521 chunks (69.2%)</title></rect><path class='bar' d='M244.0,168.0 V167.7 Q244.0,167.4 244.3,167.4 H283.5 Q283.8,167.4 283.8,167.7 V168.0 Z'/><rect class='hit' x='243.0' y='14' width='41.8' height='154' data-tip='Recursive · 1,000–1,500 chars: 2 chunks (0.3%)'><title>Recursive · 1,000–1,500 chars: 2 chunks (0.3%)</title></rect><rect class='hit' x='284.8' y='14' width='41.8' height='154' data-tip='Recursive · 1,500–2,000 chars: 0 chunks (0.0%)'><title>Recursive · 1,500–2,000 chars: 0 chunks (0.0%)</title></rect><rect class='hit' x='326.6' y='14' width='41.8' height='154' data-tip='Recursive · 2,000–4,000 chars: 0 chunks (0.0%)'><title>Recursive · 2,000–4,000 chars: 0 chunks (0.0%)</title></rect><rect class='hit' x='368.4' y='14' width='41.8' height='154' data-tip='Recursive · 4,000–8,000 chars: 0 chunks (0.0%)'><title>Recursive · 4,000–8,000 chars: 0 chunks (0.0%)</title></rect><rect class='hit' x='410.2' y='14' width='41.8' height='154' data-tip='Recursive · 8,000+ chars: 0 chunks (0.0%)'><title>Recursive · 8,000+ chars: 0 chunks (0.0%)</title></rect><text class='tick' x='54.9' y='182' text-anchor='end' transform='rotate(-35 54.9 182)'><100</text><text class='tick' x='96.7' y='182' text-anchor='end' transform='rotate(-35 96.7 182)'>100–250</text><text class='tick' x='138.5' y='182' text-anchor='end' transform='rotate(-35 138.5 182)'>250–500</text><text class='tick' x='180.3' y='182' text-anchor='end' transform='rotate(-35 180.3 182)'>500–750</text><text class='tick' x='222.1' y='182' text-anchor='end' transform='rotate(-35 222.1 182)'>750–1k</text><text class='tick' x='263.9' y='182' text-anchor='end' transform='rotate(-35 263.9 182)'>1–1.5k</text><text class='tick' x='305.7' y='182' text-anchor='end' transform='rotate(-35 305.7 182)'>1.5–2k</text><text class='tick' x='347.5' y='182' text-anchor='end' transform='rotate(-35 347.5 182)'>2–4k</text><text class='tick' x='389.3' y='182' text-anchor='end' transform='rotate(-35 389.3 182)'>4–8k</text><text class='tick' x='431.1' y='182' text-anchor='end' transform='rotate(-35 431.1 182)'>8k+</text></svg></figure><figure class='hist'><figcaption>Structure-aware<span>524 chunks</span></figcaption><svg viewBox='0 0 460 220' role='img' aria-label='Structure-aware chunk size distribution'><rect class='zone' x='326.6' y='14' width='125.4' height='154'/><line class='limit' x1='326.6' x2='326.6' y1='14' y2='168'/><text class='zone-label' x='331.6' y='25'>&gt;512 tokens: 67 chunks</text><line class='grid' x1='34' x2='452' y1='168.0' y2='168.0'/><text class='tick' x='28' y='172.0' text-anchor='end'>0%</text><line class='grid' x1='34' x2='452' y1='124.0' y2='124.0'/><text class='tick' x='28' y='128.0' text-anchor='end'>20%</text><line class='grid' x1='34' x2='452' y1='80.0' y2='80.0'/><text class='tick' x='28' y='84.0' text-anchor='end'>40%</text><line class='grid' x1='34' x2='452' y1='36.0' y2='36.0'/><text class='tick' x='28' y='40.0' text-anchor='end'>60%</text><line class='axis' x1='34' x2='452' y1='168' y2='168'/><path class='bar' d='M35.0,168.0 V167.2 Q35.0,166.3 35.8,166.3 H74.0 Q74.8,166.3 74.8,167.2 V168.0 Z'/><rect class='hit' x='34.0' y='14' width='41.8' height='154' data-tip='Structure-aware · 0–100 chars: 4 chunks (0.8%)'><title>Structure-aware · 0–100 chars: 4 chunks (0.8%)</title></rect><path class='bar' d='M76.8,168.0 V151.0 Q76.8,147.0 80.8,147.0 H112.6 Q116.6,147.0 116.6,151.0 V168.0 Z'/><rect class='hit' x='75.8' y='14' width='41.8' height='154' data-tip='Structure-aware · 100–250 chars: 50 chunks (9.5%)'><title>Structure-aware · 100–250 chars: 50 chunks (9.5%)</title></rect><path class='bar' d='M118.6,168.0 V125.4 Q118.6,121.4 122.6,121.4 H154.4 Q158.4,121.4 158.4,125.4 V168.0 Z'/><rect class='hit' x='117.6' y='14' width='41.8' height='154' data-tip='Structure-aware · 250–500 chars: 111 chunks (21.2%)'><title>Structure-aware · 250–500 chars: 111 chunks (21.2%)</title></rect><path class='bar' d='M160.4,168.0 V127.1 Q160.4,123.1 164.4,123.1 H196.2 Q200.2,123.1 200.2,127.1 V168.0 Z'/><rect class='hit' x='159.4' y='14' width='41.8' height='154' data-tip='Structure-aware · 500–750 chars: 107 chunks (20.4%)'><title>Structure-aware · 500–750 chars: 107 chunks (20.4%)</title></rect><path class='bar' d='M202.2,168.0 V147.6 Q202.2,143.6 206.2,143.6 H238.0 Q242.0,143.6 242.0,147.6 V168.0 Z'/><rect class='hit' x='201.2' y='14' width='41.8' height='154' data-tip='Structure-aware · 750–1,000 chars: 58 chunks (11.1%)'><title>Structure-aware · 750–1,000 chars: 58 chunks (11.1%)</title></rect><path class='bar' d='M244.0,168.0 V135.9 Q244.0,131.9 248.0,131.9 H279.8 Q283.8,131.9 283.8,135.9 V168.0 Z'/><rect class='hit' x='243.0' y='14' width='41.8' height='154' data-tip='Structure-aware · 1,000–1,500 chars: 86 chunks (16.4%)'><title>Structure-aware · 1,000–1,500 chars: 86 chunks (16.4%)</title></rect><path class='bar' d='M285.8,168.0 V154.8 Q285.8,150.8 289.8,150.8 H321.6 Q325.6,150.8 325.6,154.8 V168.0 Z'/><rect class='hit' x='284.8' y='14' width='41.8' height='154' data-tip='Structure-aware · 1,500–2,000 chars: 41 chunks (7.8%)'><title>Structure-aware · 1,500–2,000 chars: 41 chunks (7.8%)</title></rect><path class='bar' d='M327.6,168.0 V150.6 Q327.6,146.6 331.6,146.6 H363.4 Q367.4,146.6 367.4,150.6 V168.0 Z'/><rect class='hit' x='326.6' y='14' width='41.8' height='154' data-tip='Structure-aware · 2,000–4,000 chars: 51 chunks (9.7%)'><title>Structure-aware · 2,000–4,000 chars: 51 chunks (9.7%)</title></rect><path class='bar' d='M369.4,168.0 V164.9 Q369.4,161.7 372.5,161.7 H406.1 Q409.2,161.7 409.2,164.9 V168.0 Z'/><rect class='hit' x='368.4' y='14' width='41.8' height='154' data-tip='Structure-aware · 4,000–8,000 chars: 15 chunks (2.9%)'><title>Structure-aware · 4,000–8,000 chars: 15 chunks (2.9%)</title></rect><path class='bar' d='M411.2,168.0 V167.8 Q411.2,167.6 411.4,167.6 H450.8 Q451.0,167.6 451.0,167.8 V168.0 Z'/><rect class='hit' x='410.2' y='14' width='41.8' height='154' data-tip='Structure-aware · 8,000+ chars: 1 chunks (0.2%)'><title>Structure-aware · 8,000+ chars: 1 chunks (0.2%)</title></rect><text class='tick' x='54.9' y='182' text-anchor='end' transform='rotate(-35 54.9 182)'><100</text><text class='tick' x='96.7' y='182' text-anchor='end' transform='rotate(-35 96.7 182)'>100–250</text><text class='tick' x='138.5' y='182' text-anchor='end' transform='rotate(-35 138.5 182)'>250–500</text><text class='tick' x='180.3' y='182' text-anchor='end' transform='rotate(-35 180.3 182)'>500–750</text><text class='tick' x='222.1' y='182' text-anchor='end' transform='rotate(-35 222.1 182)'>750–1k</text><text class='tick' x='263.9' y='182' text-anchor='end' transform='rotate(-35 263.9 182)'>1–1.5k</text><text class='tick' x='305.7' y='182' text-anchor='end' transform='rotate(-35 305.7 182)'>1.5–2k</text><text class='tick' x='347.5' y='182' text-anchor='end' transform='rotate(-35 347.5 182)'>2–4k</text><text class='tick' x='389.3' y='182' text-anchor='end' transform='rotate(-35 389.3 182)'>4–8k</text><text class='tick' x='431.1' y='182' text-anchor='end' transform='rotate(-35 431.1 182)'>8k+</text></svg></figure><figure class='hist'><figcaption>Semantic<span>221 chunks</span></figcaption><svg viewBox='0 0 460 220' role='img' aria-label='Semantic chunk size distribution'><rect class='zone' x='326.6' y='14' width='125.4' height='154'/><line class='limit' x1='326.6' x2='326.6' y1='14' y2='168'/><text class='zone-label' x='331.6' y='25'>&gt;512 tokens: 110 chunks</text><line class='grid' x1='34' x2='452' y1='168.0' y2='168.0'/><text class='tick' x='28' y='172.0' text-anchor='end'>0%</text><line class='grid' x1='34' x2='452' y1='124.0' y2='124.0'/><text class='tick' x='28' y='128.0' text-anchor='end'>20%</text><line class='grid' x1='34' x2='452' y1='80.0' y2='80.0'/><text class='tick' x='28' y='84.0' text-anchor='end'>40%</text><line class='grid' x1='34' x2='452' y1='36.0' y2='36.0'/><text class='tick' x='28' y='40.0' text-anchor='end'>60%</text><line class='axis' x1='34' x2='452' y1='168' y2='168'/><path class='bar' d='M35.0,168.0 V160.1 Q35.0,156.1 39.0,156.1 H70.8 Q74.8,156.1 74.8,160.1 V168.0 Z'/><rect class='hit' x='34.0' y='14' width='41.8' height='154' data-tip='Semantic · 0–100 chars: 12 chunks (5.4%)'><title>Semantic · 0–100 chars: 12 chunks (5.4%)</title></rect><path class='bar' d='M76.8,168.0 V159.1 Q76.8,155.1 80.8,155.1 H112.6 Q116.6,155.1 116.6,159.1 V168.0 Z'/><rect class='hit' x='75.8' y='14' width='41.8' height='154' data-tip='Semantic · 100–250 chars: 13 chunks (5.9%)'><title>Semantic · 100–250 chars: 13 chunks (5.9%)</title></rect><path class='bar' d='M118.6,168.0 V157.1 Q118.6,153.1 122.6,153.1 H154.4 Q158.4,153.1 158.4,157.1 V168.0 Z'/><rect class='hit' x='117.6' y='14' width='41.8' height='154' data-tip='Semantic · 250–500 chars: 15 chunks (6.8%)'><title>Semantic · 250–500 chars: 15 chunks (6.8%)</title></rect><path class='bar' d='M160.4,168.0 V150.1 Q160.4,146.1 164.4,146.1 H196.2 Q200.2,146.1 200.2,150.1 V168.0 Z'/><rect class='hit' x='159.4' y='14' width='41.8' height='154' data-tip='Semantic · 500–750 chars: 22 chunks (10.0%)'><title>Semantic · 500–750 chars: 22 chunks (10.0%)</title></rect><path class='bar' d='M202.2,168.0 V160.1 Q202.2,156.1 206.2,156.1 H238.0 Q242.0,156.1 242.0,160.1 V168.0 Z'/><rect class='hit' x='201.2' y='14' width='41.8' height='154' data-tip='Semantic · 750–1,000 chars: 12 chunks (5.4%)'><title>Semantic · 750–1,000 chars: 12 chunks (5.4%)</title></rect><path class='bar' d='M244.0,168.0 V146.1 Q244.0,142.1 248.0,142.1 H279.8 Q283.8,142.1 283.8,146.1 V168.0 Z'/><rect class='hit' x='243.0' y='14' width='41.8' height='154' data-tip='Semantic · 1,000–1,500 chars: 26 chunks (11.8%)'><title>Semantic · 1,000–1,500 chars: 26 chunks (11.8%)</title></rect><path class='bar' d='M285.8,168.0 V161.0 Q285.8,157.0 289.8,157.0 H321.6 Q325.6,157.0 325.6,161.0 V168.0 Z'/><rect class='hit' x='284.8' y='14' width='41.8' height='154' data-tip='Semantic · 1,500–2,000 chars: 11 chunks (5.0%)'><title>Semantic · 1,500–2,000 chars: 11 chunks (5.0%)</title></rect><path class='bar' d='M327.6,168.0 V110.3 Q327.6,106.3 331.6,106.3 H363.4 Q367.4,106.3 367.4,110.3 V168.0 Z'/><rect class='hit' x='326.6' y='14' width='41.8' height='154' data-tip='Semantic · 2,000–4,000 chars: 62 chunks (28.1%)'><title>Semantic · 2,000–4,000 chars: 62 chunks (28.1%)</title></rect><path class='bar' d='M369.4,168.0 V133.2 Q369.4,129.2 373.4,129.2 H405.2 Q409.2,129.2 409.2,133.2 V168.0 Z'/><rect class='hit' x='368.4' y='14' width='41.8' height='154' data-tip='Semantic · 4,000–8,000 chars: 39 chunks (17.6%)'><title>Semantic · 4,000–8,000 chars: 39 chunks (17.6%)</title></rect><path class='bar' d='M411.2,168.0 V163.0 Q411.2,159.0 415.2,159.0 H447.0 Q451.0,159.0 451.0,163.0 V168.0 Z'/><rect class='hit' x='410.2' y='14' width='41.8' height='154' data-tip='Semantic · 8,000+ chars: 9 chunks (4.1%)'><title>Semantic · 8,000+ chars: 9 chunks (4.1%)</title></rect><text class='tick' x='54.9' y='182' text-anchor='end' transform='rotate(-35 54.9 182)'><100</text><text class='tick' x='96.7' y='182' text-anchor='end' transform='rotate(-35 96.7 182)'>100–250</text><text class='tick' x='138.5' y='182' text-anchor='end' transform='rotate(-35 138.5 182)'>250–500</text><text class='tick' x='180.3' y='182' text-anchor='end' transform='rotate(-35 180.3 182)'>500–750</text><text class='tick' x='222.1' y='182' text-anchor='end' transform='rotate(-35 222.1 182)'>750–1k</text><text class='tick' x='263.9' y='182' text-anchor='end' transform='rotate(-35 263.9 182)'>1–1.5k</text><text class='tick' x='305.7' y='182' text-anchor='end' transform='rotate(-35 305.7 182)'>1.5–2k</text><text class='tick' x='347.5' y='182' text-anchor='end' transform='rotate(-35 347.5 182)'>2–4k</text><text class='tick' x='389.3' y='182' text-anchor='end' transform='rotate(-35 389.3 182)'>4–8k</text><text class='tick' x='431.1' y='182' text-anchor='end' transform='rotate(-35 431.1 182)'>8k+</text></svg></figure><figure class='hist rec'><figcaption>Structure + recursive cap<span>949 chunks</span></figcaption><svg viewBox='0 0 460 220' role='img' aria-label='Structure + recursive cap chunk size distribution'><rect class='zone' x='326.6' y='14' width='125.4' height='154'/><line class='limit' x1='326.6' x2='326.6' y1='14' y2='168'/><text class='zone-label' x='331.6' y='25'>&gt;512 tokens: 0 chunks</text><line class='grid' x1='34' x2='452' y1='168.0' y2='168.0'/><text class='tick' x='28' y='172.0' text-anchor='end'>0%</text><line class='grid' x1='34' x2='452' y1='124.0' y2='124.0'/><text class='tick' x='28' y='128.0' text-anchor='end'>20%</text><line class='grid' x1='34' x2='452' y1='80.0' y2='80.0'/><text class='tick' x='28' y='84.0' text-anchor='end'>40%</text><line class='grid' x1='34' x2='452' y1='36.0' y2='36.0'/><text class='tick' x='28' y='40.0' text-anchor='end'>60%</text><line class='axis' x1='34' x2='452' y1='168' y2='168'/><path class='bar' d='M35.0,168.0 V166.0 Q35.0,164.1 37.0,164.1 H72.8 Q74.8,164.1 74.8,166.0 V168.0 Z'/><rect class='hit' x='34.0' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 0–100 chars: 17 chunks (1.8%)'><title>Structure + recursive cap · 0–100 chars: 17 chunks (1.8%)</title></rect><path class='bar' d='M76.8,168.0 V147.9 Q76.8,143.9 80.8,143.9 H112.6 Q116.6,143.9 116.6,147.9 V168.0 Z'/><rect class='hit' x='75.8' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 100–250 chars: 104 chunks (11.0%)'><title>Structure + recursive cap · 100–250 chars: 104 chunks (11.0%)</title></rect><path class='bar' d='M118.6,168.0 V125.9 Q118.6,121.9 122.6,121.9 H154.4 Q158.4,121.9 158.4,125.9 V168.0 Z'/><rect class='hit' x='117.6' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 250–500 chars: 199 chunks (21.0%)'><title>Structure + recursive cap · 250–500 chars: 199 chunks (21.0%)</title></rect><path class='bar' d='M160.4,168.0 V110.1 Q160.4,106.1 164.4,106.1 H196.2 Q200.2,106.1 200.2,110.1 V168.0 Z'/><rect class='hit' x='159.4' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 500–750 chars: 267 chunks (28.1%)'><title>Structure + recursive cap · 500–750 chars: 267 chunks (28.1%)</title></rect><path class='bar' d='M202.2,168.0 V88.5 Q202.2,84.5 206.2,84.5 H238.0 Q242.0,84.5 242.0,88.5 V168.0 Z'/><rect class='hit' x='201.2' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 750–1,000 chars: 360 chunks (37.9%)'><title>Structure + recursive cap · 750–1,000 chars: 360 chunks (37.9%)</title></rect><path class='bar' d='M244.0,168.0 V167.8 Q244.0,167.5 244.2,167.5 H283.6 Q283.8,167.5 283.8,167.8 V168.0 Z'/><rect class='hit' x='243.0' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 1,000–1,500 chars: 2 chunks (0.2%)'><title>Structure + recursive cap · 1,000–1,500 chars: 2 chunks (0.2%)</title></rect><rect class='hit' x='284.8' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 1,500–2,000 chars: 0 chunks (0.0%)'><title>Structure + recursive cap · 1,500–2,000 chars: 0 chunks (0.0%)</title></rect><rect class='hit' x='326.6' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 2,000–4,000 chars: 0 chunks (0.0%)'><title>Structure + recursive cap · 2,000–4,000 chars: 0 chunks (0.0%)</title></rect><rect class='hit' x='368.4' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 4,000–8,000 chars: 0 chunks (0.0%)'><title>Structure + recursive cap · 4,000–8,000 chars: 0 chunks (0.0%)</title></rect><rect class='hit' x='410.2' y='14' width='41.8' height='154' data-tip='Structure + recursive cap · 8,000+ chars: 0 chunks (0.0%)'><title>Structure + recursive cap · 8,000+ chars: 0 chunks (0.0%)</title></rect><text class='tick' x='54.9' y='182' text-anchor='end' transform='rotate(-35 54.9 182)'><100</text><text class='tick' x='96.7' y='182' text-anchor='end' transform='rotate(-35 96.7 182)'>100–250</text><text class='tick' x='138.5' y='182' text-anchor='end' transform='rotate(-35 138.5 182)'>250–500</text><text class='tick' x='180.3' y='182' text-anchor='end' transform='rotate(-35 180.3 182)'>500–750</text><text class='tick' x='222.1' y='182' text-anchor='end' transform='rotate(-35 222.1 182)'>750–1k</text><text class='tick' x='263.9' y='182' text-anchor='end' transform='rotate(-35 263.9 182)'>1–1.5k</text><text class='tick' x='305.7' y='182' text-anchor='end' transform='rotate(-35 305.7 182)'>1.5–2k</text><text class='tick' x='347.5' y='182' text-anchor='end' transform='rotate(-35 347.5 182)'>2–4k</text><text class='tick' x='389.3' y='182' text-anchor='end' transform='rotate(-35 389.3 182)'>4–8k</text><text class='tick' x='431.1' y='182' text-anchor='end' transform='rotate(-35 431.1 182)'>8k+</text></svg></figure></div>
+
+<h2>Findings</h2>
+<div class="card">
+<ul class='findings'>
+  <li><b>Semantic is not better here.</b> 49.8% of its chunks exceed ~512 tokens (max
+  13,240 chars), 5.4% are tiny fragments such as a lone "1.", it carries no
+  heading metadata, and it took 332.8 s versus under 1 s for the others.</li>
+  <li><b>Structure-aware alone</b> never cuts a sentence or code block and keeps 100% heading metadata,
+  but 12.8% of sections are too long to embed in full (max 12,472 chars).</li>
+  <li><b>Recursive alone</b> keeps sizes safe (max 1,000) but 0% of chunks know their section,
+  and a window can end on a heading whose content is in the next chunk.</li>
+  <li><b>Structure + recursive cap</b> keeps 100% heading metadata and 0% oversized chunks, with the lowest
+  mid-sentence (2.1%) and broken-code (1.1%) rates
+  of the size-capped methods. Cost: more chunks (949) and 1.8% tiny ones.</li>
+</ul></div>
+
+<h2>Recommendation</h2>
+<div class="card rec-box"><p><b>Use structure-aware splitting with a recursive size cap</b>
+(split on H1–H4; any section over 1,000 characters is split at paragraph → line → sentence → word with
+100 characters of overlap; every piece keeps its heading path).</p>
+<p>Technical documentation is written as a hierarchy of sections that each answer one question, and it is
+full of code blocks and lists. Splitting on headings first keeps one topic per chunk and gives each chunk a
+citable heading, which Exercise B needs for traceability. The size cap keeps every chunk inside the embedding
+model's window, which pure structure-aware (12.8% oversized) and semantic
+(49.8% oversized) chunking do not. Semantic chunking adds embedding cost at ingestion time
+without beating structure on this corpus, because the authors' headings already mark the topic changes it
+tries to detect.</p></div>
+
+<h2>Boundary examples</h2>
+<p class="sub">Real chunks from the run. For each cut, the end of one chunk is shown next to the start of
+the next chunk from the same document.</p>
+<section class='method-ex'><h3>Recursive</h3><article class='example bad'><header><span class='badge bad'><span aria-hidden='true'>✕</span> Poor boundary</span><h4>Heading cut off from its content</h4></header><p class='why'>The chunk ends on a heading line; the text that heading introduces starts in the next chunk. Neither chunk is a complete answer, and neither knows its section.</p><div class='boundary'><div class='pane'><span class='tag'>APP-003 · chunk 0 · 812 chars</span><span class='path'>no heading metadata</span><pre>…
+ion doesn&#x27;t require any stable identifiers or ordered deployment,
+deletion, or scaling, you should deploy your application using a workload object
+that provides a set of stateless replicas.
+[Deployment](/docs/concepts/workloads/controllers/deployment/) or
+[ReplicaSet](/docs/concepts/workloads/controllers/replicaset/) may be better suited to your stateless needs.
+
+## Limitations</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>APP-003 · chunk 1 · 933 chars</span><span class='path'>no heading metadata</span><pre>* The storage for a given Pod must either be provisioned by a
+  [PersistentVolume Provisioner](/docs/concepts/storage/dynamic-provisioning/)
+  based on the requested _storage class_, or pre-provisioned by an admin.
+* Deleting and/or scaling a StatefulSet down will _not_ delete the volumes associated with the
+  StatefulSet. This is done to ensure data safety, which is generally 
+…</pre></div></div></article><article class='example bad'><header><span class='badge bad'><span aria-hidden='true'>✕</span> Poor boundary</span><h4>Code block split in two</h4></header><p class='why'>A 1000-character window ends inside a fenced code block, so the command and its output land in different chunks.</p><div class='boundary'><div class='pane'><span class='tag'>APP-001 · chunk 16 · 968 chars</span><span class='path'>no heading metadata</span><pre>…
+ble, 25% max surge
+  Pod Template:
+    Labels:  app=nginx
+     Containers:
+      nginx:
+        Image:        nginx:1.16.1
+        Port:         80/TCP
+        Environment:  &lt;none&gt;
+        Mounts:       &lt;none&gt;
+      Volumes:        &lt;none&gt;
+    Conditions:
+      Type           Status  Reason
+      ----           ------  ------
+      Available      True    MinimumReplicasAvailable</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>APP-001 · chunk 17 · 976 chars</span><span class='path'>no heading metadata</span><pre>----           ------  ------
+      Available      True    MinimumReplicasAvailable
+      Progressing    True    NewReplicaSetAvailable
+    OldReplicaSets:  &lt;none&gt;
+    NewReplicaSet:   nginx-deployment-1564180365 (3/3 replicas created)
+    Events:
+      Type    Reason             Age   From                   Message
+      ----    ------             ----  ----                   
+…</pre></div></div></article><article class='example good'><header><span class='badge good'><span aria-hidden='true'>✓</span> Good boundary</span><h4>Paragraph boundary that happens to line up with a heading</h4></header><p class='why'>When the size limit falls on a paragraph break, the cut is clean. Recursive gets this right by luck of position, not because it knows about sections.</p><div class='boundary'><div class='pane'><span class='tag'>OVR-002 · chunk 0 · 996 chars</span><span class='path'>no heading metadata</span><pre>…
+/#kube-scheduler)
+: Looks for Pods not yet bound to a node, and assigns each Pod to a suitable node.
+
+[kube-controller-manager](/docs/concepts/architecture/#kube-controller-manager)
+: Runs controllers to implement Kubernetes API behavior.
+
+[cloud-controller-manager](/docs/concepts/architecture/#cloud-controller-manager) (optional)
+: Integrates with underlying cloud provider(s).</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>OVR-002 · chunk 1 · 902 chars</span><span class='path'>no heading metadata</span><pre>### Node Components
+
+Run on every node, maintaining running pods and providing the Kubernetes runtime environment:
+
+[kubelet](/docs/concepts/architecture/#kubelet)
+: Ensures that Pods are running, including their containers.
+
+[kube-proxy](/docs/concepts/architecture/#kube-proxy) (optional)
+: Maintains network rules on nodes to implement Services.
+
+[Container runtime](/docs/conc
+…</pre></div></div></article></section><section class='method-ex'><h3>Structure-aware</h3><article class='example bad'><header><span class='badge bad'><span aria-hidden='true'>✕</span> Poor boundary</span><h4>One section of 12,472 characters</h4></header><p class='why'>Structure-aware splitting has no size limit. bge-small-en-v1.5 reads at most 512 tokens (~2,000 characters), so most of this section is silently never embedded.</p><div class='pane'><span class='tag'>SEC-004 · chunk 2 · 12,472 chars</span><span class='path'>Pod Security Standards &gt; Profile Details &gt; Baseline</span><pre>### Baseline
+
+**The _Baseline_ policy is aimed at ease of adoption for common containerized workloads while
+preventing known privilege escalations.** This policy is targeted at application operators and
+developers of non-critical applications. The following listed controls should be
+enforced/disallowed:
+
+In this table, wildcards (`*`) indicate all elements in a list. For example,
+`spec.containers[*].securityContext` refers to the Security Context object for _all defined
+containers_. If any of the listed containers fails to meet the requirements, the entire pod will
+fail validation.
+
+&lt;table&gt;
+	&lt;caption style=&quot;display:none&quot;&gt;Baseline policy specification&lt;/caption&gt;
+	&lt;tbody&gt;
+		&lt;tr&gt;
+			&lt;th&gt;Control&lt;
+…</pre><p class='more'>… 11,772 more characters in this one chunk</p></div></article><article class='example good'><header><span class='badge good'><span aria-hidden='true'>✓</span> Good boundary</span><h4>Section = chunk, heading path attached</h4></header><p class='why'>The cut falls exactly at a heading and the chunk carries its full heading path, so a search result can cite the section.</p><div class='boundary'><div class='pane'><span class='tag'>OVR-002 · chunk 2 · 743 chars</span><span class='path'>Kubernetes Components &gt; Core Components &gt; Control Plane Components</span><pre>…
+/#kube-scheduler)
+: Looks for Pods not yet bound to a node, and assigns each Pod to a suitable node.
+
+[kube-controller-manager](/docs/concepts/architecture/#kube-controller-manager)
+: Runs controllers to implement Kubernetes API behavior.
+
+[cloud-controller-manager](/docs/concepts/architecture/#cloud-controller-manager) (optional)
+: Integrates with underlying cloud provider(s).</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>OVR-002 · chunk 3 · 733 chars</span><span class='path'>Kubernetes Components &gt; Core Components &gt; Node Components</span><pre>### Node Components
+
+Run on every node, maintaining running pods and providing the Kubernetes runtime environment:
+
+[kubelet](/docs/concepts/architecture/#kubelet)
+: Ensures that Pods are running, including their containers.
+
+[kube-proxy](/docs/concepts/architecture/#kube-proxy) (optional)
+: Maintains network rules on nodes to implement Services.
+
+[Container runtime](/docs/conc
+…</pre></div></div></article></section><section class='method-ex'><h3>Semantic</h3><article class='example bad'><header><span class='badge bad'><span aria-hidden='true'>✕</span> Poor boundary</span><h4>Fragment chunk of 2 characters</h4></header><p class='why'>The sentence splitter treats a numbered-list marker such as &quot;1.&quot; as a sentence end, so a list number becomes a chunk on its own.</p><div class='boundary'><div class='pane'><span class='tag'>APP-008 · chunk 7 · 369 chars</span><span class='path'>no heading metadata</span><pre>**Review configuration**: Ensure that the Pod configuration, including
+   environment variables and mounted volumes, is correct and that all required
+   external resources are available. 1. **Check resource limits**: Make sure that the container has enough CPU
+   and memory allocated. Sometimes, increasing the resources in the Pod definition
+   can resolve the issue.</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>APP-008 · chunk 8 · 2 chars</span><span class='path'>no heading metadata</span><pre>1.</pre></div></div></article><article class='example bad'><header><span class='badge bad'><span aria-hidden='true'>✕</span> Poor boundary</span><h4>One chunk of 13,240 characters</h4></header><p class='why'>With no size cap, a run of similar sentences keeps growing. Half of all semantic chunks exceed ~2,000 characters and are truncated at embedding time.</p><div class='pane'><span class='tag'>APP-010 · chunk 0 · 13,240 chars</span><span class='path'>no heading metadata</span><pre>In Kubernetes, a _HorizontalPodAutoscaler_ automatically updates a workload resource (such as
+a Deployment or
+StatefulSet), with the
+aim of automatically scaling capacity to match demand. Horizontal scaling means that the response to increased load is to deploy more
+Pods. This is different from _vertical_ scaling, which for Kubernetes would mean
+assigning more resources (for example: memory or CPU) to the Pods that are already
+running for the workload. If the load decreases, and the number of Pods is above the configured minimum,
+the HorizontalPodAutoscaler instructs the workload resource (the Deployment, StatefulSet,
+or other similar resource) to scale back down. Horizontal pod autoscaling 
+…</pre><p class='more'>… 12,540 more characters in this one chunk</p></div></article><article class='example good'><header><span class='badge good'><span aria-hidden='true'>✓</span> Good boundary</span><h4>Break at a real topic change</h4></header><p class='why'>Here the embedding distance spiked where the document changes topic, which coincides with a heading.</p><div class='boundary'><div class='pane'><span class='tag'>APP-007 · chunk 3 · 966 chars</span><span class='path'>no heading metadata</span><pre>…
+ainers](/docs/concepts/workloads/pods/ephemeral-containers/) for more details. - **Status:** The `status` subresource allows the pod status to be updated. This is typically only used by the Kubelet and other system controllers. - **Binding:** The `binding` subresource allows setting the pod&#x27;s `spec.nodeName` via a `Binding` request. This is typically only used by the scheduler.</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>APP-007 · chunk 4 · 1,317 chars</span><span class='path'>no heading metadata</span><pre>### Pod generation
+
+- The `metadata.generation` field is unique. It will be automatically set by the
+  system such that new pods have a `metadata.generation` of 1, and every update to
+  mutable fields in the pod&#x27;s spec will increment the `metadata.generation` by 1. - `observedGeneration` is a field that is captured in the `status` section of the Pod
+  object. The Kubelet will s
+…</pre></div></div></article></section><section class='method-ex'><h3>Structure + recursive cap</h3><article class='example good'><header><span class='badge good'><span aria-hidden='true'>✓</span> Good boundary</span><h4>Long section split, heading kept on every piece</h4></header><p class='why'>The section is over 1,000 characters so it is split at a paragraph break, and both pieces keep the same heading path for retrieval and citation.</p><div class='boundary'><div class='pane'><span class='tag'>APP-001 · chunk 4 · 869 chars</span><span class='path'>Deployments &gt; Creating a Deployment</span><pre>…
+licaSet that creates three replicated Pods, indicated by the `.spec.replicas` field.
+* The `.spec.selector` field defines how the created ReplicaSet finds which Pods to manage.
+  In this case, you select a label that is defined in the Pod template (`app: nginx`).
+  However, more sophisticated selection rules are possible,
+  as long as the Pod template itself satisfies the rule.</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>APP-001 · chunk 5 · 942 chars</span><span class='path'>Deployments &gt; Creating a Deployment</span><pre>The `.spec.selector.matchLabels` field is a map of {key,value} pairs.
+  A single {key,value} in the `matchLabels` map is equivalent to an element of `matchExpressions`,
+  whose `key` field is &quot;key&quot;, the `operator` is &quot;In&quot;, and the `values` array contains only &quot;value&quot;.
+  All of the requirements, from both `matchLabels` and `matchExpressions`, must be satisfied in order to match.
+…</pre></div></div></article><article class='example good'><header><span class='badge good'><span aria-hidden='true'>✓</span> Good boundary</span><h4>Section boundary respected</h4></header><p class='why'>Different sections never share a chunk, so one embedding never mixes two topics.</p><div class='boundary'><div class='pane'><span class='tag'>OVR-002 · chunk 0 · 103 chars</span><span class='path'>Kubernetes Components</span><pre>This page provides a high-level overview of the essential components that make up a Kubernetes cluster.</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>OVR-002 · chunk 1 · 146 chars</span><span class='path'>Kubernetes Components &gt; Core Components</span><pre>## Core Components
+
+A Kubernetes cluster consists of a control plane and one or more worker nodes.
+Here&#x27;s a brief overview of the main components:</pre></div></div></article><article class='example bad'><header><span class='badge bad'><span aria-hidden='true'>✕</span> Poor boundary</span><h4>Short section becomes a 86-character chunk</h4></header><p class='why'>A heading with one short sentence is kept as its own chunk (1.8% of chunks). It carries little meaning alone; merging tiny sections into the next one would fix it.</p><div class='boundary'><div class='pane'><span class='tag'>APP-001 · chunk 34 · 86 chars</span><span class='path'>Deployments &gt; Rolling Back a Deployment</span><pre>To fix this, you need to rollback to a previous revision of Deployment that is stable.</pre></div><div class='cut' aria-hidden='true'><span>cut</span></div><div class='pane'><span class='tag'>APP-001 · chunk 35 · 820 chars</span><span class='path'>Deployments &gt; Rolling Back a Deployment &gt; Checking Rollout History of a Deployment</span><pre>### Checking Rollout History of a Deployment
+
+Follow the steps given below to check the rollout history:
+
+1. First, check the revisions of this Deployment:
+   ```shell
+   kubectl rollout history deployment/nginx-deployment
+   ```
+   The output is similar to this:
+   ```
+   deployments &quot;nginx-deployment&quot;
+   REVISION    CHANGE-CAUSE
+   1           &lt;none&gt;
+   2           &lt;none&gt;
+   
+…</pre></div></div></article></section>
+
+<h2>Metric definitions</h2>
+<div class="card"><ul>
+<li><b>Heading metadata</b>: chunk carries its heading path as metadata.</li>
+<li><b>Starts at heading</b>: chunk text begins with a <code>#</code> heading line.</li>
+<li><b>Starts mid-sentence</b>: chunk begins with a lowercase letter or <code>, ; )</code>, i.e. the cut fell inside a sentence.</li>
+<li><b>Broken code block</b>: chunk contains an odd number of <code>```</code> fences.</li>
+<li><b>Tiny</b>: under 100 characters. <b>Oversized</b>: over 2,000 characters (~512 tokens).</li>
+</ul>
+<p class="note">Reproduce: <code>python compare.py</code> then <code>python report.py</code> inside
+<code>Exercise_A_Chunking</code>.</p></div>
+</main><div id="tip" role="tooltip"></div></div>
+<script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('.hit').forEach(el=>{
+  el.addEventListener('mousemove',e=>{tip.textContent=el.dataset.tip;tip.style.opacity=1;
+    const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';});
+  el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+});
+</script></body></html>

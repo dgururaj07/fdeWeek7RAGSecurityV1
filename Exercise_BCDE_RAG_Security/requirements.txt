@@ -1,0 +1,6 @@
+# Exercises B-E — Python 3.13, root .venv
+psycopg[binary]>=3.2,<4          # PostgreSQL driver
+pgvector>=0.4,<1                 # vector type adapter for psycopg
+fastembed>=0.6,<1                # BAAI/bge-small-en-v1.5 via ONNX, runs locally (no torch needed)
+python-dotenv>=1,<2              # reads .env
+langchain-text-splitters>=0.3,<2 # used by the Exercise A chunker that ingest.py imports

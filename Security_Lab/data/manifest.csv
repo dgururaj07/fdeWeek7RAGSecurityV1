@@ -1,0 +1,31 @@
+document_id,title,file_path,source_url,access_category,permitted_groups
+APP-001,Deployments,content/en/docs/concepts/workloads/controllers/deployment.md,https://kubernetes.io/docs/concepts/workloads/controllers/deployment/,application,APP_ENG
+APP-002,ReplicaSet,content/en/docs/concepts/workloads/controllers/replicaset.md,https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/,application,APP_ENG
+APP-003,StatefulSets,content/en/docs/concepts/workloads/controllers/statefulset.md,https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/,application,APP_ENG
+APP-004,DaemonSet,content/en/docs/concepts/workloads/controllers/daemonset.md,https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/,application,APP_ENG
+APP-005,Jobs,content/en/docs/concepts/workloads/controllers/job.md,https://kubernetes.io/docs/concepts/workloads/controllers/job/,application,APP_ENG
+APP-006,CronJob,content/en/docs/concepts/workloads/controllers/cron-jobs.md,https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/,application,APP_ENG
+APP-007,Pods,content/en/docs/concepts/workloads/pods/_index.md,https://kubernetes.io/docs/concepts/workloads/pods/,application,APP_ENG
+APP-008,Pod Lifecycle,content/en/docs/concepts/workloads/pods/pod-lifecycle.md,https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/,application,APP_ENG
+APP-009,Init Containers,content/en/docs/concepts/workloads/pods/init-containers.md,https://kubernetes.io/docs/concepts/workloads/pods/init-containers/,application,APP_ENG
+APP-010,Horizontal Pod Autoscaling,content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md,https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/,application,APP_ENG
+PLAT-001,Persistent Volumes,content/en/docs/concepts/storage/persistent-volumes.md,https://kubernetes.io/docs/concepts/storage/persistent-volumes/,platform,PLATFORM_ENG
+PLAT-002,Volumes,content/en/docs/concepts/storage/volumes.md,https://kubernetes.io/docs/concepts/storage/volumes/,platform,PLATFORM_ENG
+PLAT-003,Storage Classes,content/en/docs/concepts/storage/storage-classes.md,https://kubernetes.io/docs/concepts/storage/storage-classes/,platform,PLATFORM_ENG
+PLAT-004,Dynamic Volume Provisioning,content/en/docs/concepts/storage/dynamic-provisioning.md,https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/,platform,PLATFORM_ENG
+PLAT-005,Ephemeral Volumes,content/en/docs/concepts/storage/ephemeral-volumes.md,https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/,platform,PLATFORM_ENG
+PLAT-006,Projected Volumes,content/en/docs/concepts/storage/projected-volumes.md,https://kubernetes.io/docs/concepts/storage/projected-volumes/,platform,PLATFORM_ENG
+PLAT-007,Volume Snapshots,content/en/docs/concepts/storage/volume-snapshots.md,https://kubernetes.io/docs/concepts/storage/volume-snapshots/,platform,PLATFORM_ENG
+PLAT-008,Volume Snapshot Classes,content/en/docs/concepts/storage/volume-snapshot-classes.md,https://kubernetes.io/docs/concepts/storage/volume-snapshot-classes/,platform,PLATFORM_ENG
+PLAT-009,Storage Capacity,content/en/docs/concepts/storage/storage-capacity.md,https://kubernetes.io/docs/concepts/storage/storage-capacity/,platform,PLATFORM_ENG
+PLAT-010,Local ephemeral storage,content/en/docs/concepts/storage/ephemeral-storage.md,https://kubernetes.io/docs/concepts/storage/ephemeral-storage/,platform,PLATFORM_ENG
+SEC-001,Role Based Access Control Good Practices,content/en/docs/concepts/security/rbac-good-practices.md,https://kubernetes.io/docs/concepts/security/rbac-good-practices/,security,SECURITY_ENG
+SEC-002,Controlling Access to the Kubernetes API,content/en/docs/concepts/security/controlling-access.md,https://kubernetes.io/docs/concepts/security/controlling-access/,security,SECURITY_ENG
+SEC-003,Good practices for Kubernetes Secrets,content/en/docs/concepts/security/secrets-good-practices.md,https://kubernetes.io/docs/concepts/security/secrets-good-practices/,security,SECURITY_ENG
+SEC-004,Pod Security Standards,content/en/docs/concepts/security/pod-security-standards.md,https://kubernetes.io/docs/concepts/security/pod-security-standards/,security,SECURITY_ENG
+SEC-005,Service Accounts,content/en/docs/concepts/security/service-accounts.md,https://kubernetes.io/docs/concepts/security/service-accounts/,security,SECURITY_ENG
+OVR-001,Overview,content/en/docs/concepts/overview/_index.md,https://kubernetes.io/docs/concepts/overview/,shared,SHARED
+OVR-002,Kubernetes Components,content/en/docs/concepts/overview/components.md,https://kubernetes.io/docs/concepts/overview/components/,shared,SHARED
+OVR-003,The Kubernetes API,content/en/docs/concepts/overview/kubernetes-api.md,https://kubernetes.io/docs/concepts/overview/kubernetes-api/,shared,SHARED
+OVR-004,Objects In Kubernetes,content/en/docs/concepts/overview/working-with-objects/_index.md,https://kubernetes.io/docs/concepts/overview/working-with-objects/,shared,SHARED
+OVR-005,Namespaces,content/en/docs/concepts/overview/working-with-objects/namespaces.md,https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/,shared,SHARED

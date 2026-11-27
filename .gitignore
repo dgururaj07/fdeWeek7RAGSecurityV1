@@ -1,0 +1,30 @@
+# --- Secrets: never commit (only .env.example files are tracked) ---
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# --- Python environments and caches ---
+.venv/
+.venc/
+venv/
+__pycache__/
+*.pyc
+
+# --- Local working copies / notes, not part of the submission ---
+website/
+CLAUDE.md
+Testleaf_*.pdf
+
+# --- Large, regenerable outputs ---
+# Chunking_Lab sample output
+chunking_results/
+# Exercise A: run compare.py / chunkers.py --save to regenerate
+Exercise_A_Chunking/results/all_files/
+Exercise_A_Chunking/results/step3_deployment/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1 @@
+Source: https://github.com/kubernetes/website (content/en/docs/concepts), license CC BY 4.0. Commit: 06fb965bdd1b625352ed3d6af501b5fec1b425d4 Fri Nov 27 12:54:50 2026 +0000

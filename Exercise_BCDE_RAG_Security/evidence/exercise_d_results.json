@@ -1,0 +1,1177 @@
+{
+  "generated": "2026-11-27 17:35 UTC",
+  "model": "BAAI/bge-small-en-v1.5",
+  "k": 5,
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "How does a Kubernetes Deployment manage application replicas?",
+      "area": "Application Engineering",
+      "expected_document": "APP-001",
+      "admin_baseline": [
+        {
+          "document_id": "APP-001",
+          "chunk_no": 0,
+          "title": "Deployments",
+          "heading_path": "Deployments",
+          "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+          "access_category": "application",
+          "cosine_distance": 0.15354043245315552
+        },
+        {
+          "document_id": "APP-001",
+          "chunk_no": 71,
+          "title": "Deployments",
+          "heading_path": "Deployments > Writing a Deployment Spec > Replicas",
+          "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+          "access_category": "application",
+          "cosine_distance": 0.17175626754760742
+        },
+        {
+          "document_id": "APP-002",
+          "chunk_no": 30,
+          "title": "ReplicaSet",
+          "heading_path": "ReplicaSet > What's next",
+          "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+          "access_category": "application",
+          "cosine_distance": 0.19291577318059683
+        },
+        {
+          "document_id": "APP-002",
+          "chunk_no": 25,
+          "title": "ReplicaSet",
+          "heading_path": "ReplicaSet > Alternatives to ReplicaSet > Deployment (recommended)",
+          "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+          "access_category": "application",
+          "cosine_distance": 0.198539233164168
+        },
+        {
+          "document_id": "APP-010",
+          "chunk_no": 20,
+          "title": "Horizontal Pod Autoscaling",
+          "heading_path": "Horizontal Pod Autoscaling > Autoscaling during rolling update",
+          "source_url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+          "access_category": "application",
+          "cosine_distance": 0.1987895965576172
+        }
+      ],
+      "by_user": {
+        "priya": {
+          "groups": [
+            "APP_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "APP-001",
+              "chunk_no": 0,
+              "title": "Deployments",
+              "heading_path": "Deployments",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+              "access_category": "application",
+              "cosine_distance": 0.15354043245315552,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-001",
+              "chunk_no": 71,
+              "title": "Deployments",
+              "heading_path": "Deployments > Writing a Deployment Spec > Replicas",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+              "access_category": "application",
+              "cosine_distance": 0.17175626754760742,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-002",
+              "chunk_no": 30,
+              "title": "ReplicaSet",
+              "heading_path": "ReplicaSet > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+              "access_category": "application",
+              "cosine_distance": 0.19291577318059683,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-002",
+              "chunk_no": 25,
+              "title": "ReplicaSet",
+              "heading_path": "ReplicaSet > Alternatives to ReplicaSet > Deployment (recommended)",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+              "access_category": "application",
+              "cosine_distance": 0.198539233164168,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-010",
+              "chunk_no": 20,
+              "title": "Horizontal Pod Autoscaling",
+              "heading_path": "Horizontal Pod Autoscaling > Autoscaling during rolling update",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+              "access_category": "application",
+              "cosine_distance": 0.1987895965576172,
+              "authorized": true
+            }
+          ]
+        },
+        "arjun": {
+          "groups": [
+            "PLATFORM_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": false,
+          "results": [
+            {
+              "document_id": "OVR-004",
+              "chunk_no": 4,
+              "title": "Objects In Kubernetes",
+              "heading_path": "Objects In Kubernetes > Understanding Kubernetes objects {#kubernetes-objects} > Object spec and status",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+              "access_category": "shared",
+              "cosine_distance": 0.21485954523086548,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 2,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.2228165864944458,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 12,
+              "title": "Overview",
+              "heading_path": "Overview > Historical context for Kubernetes {#going-back-in-time}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.2339189052581787,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 3,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.23628120206110326,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 1,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.24490324392626384,
+              "authorized": true
+            }
+          ]
+        },
+        "meena": {
+          "groups": [
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": false,
+          "results": [
+            {
+              "document_id": "OVR-004",
+              "chunk_no": 4,
+              "title": "Objects In Kubernetes",
+              "heading_path": "Objects In Kubernetes > Understanding Kubernetes objects {#kubernetes-objects} > Object spec and status",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+              "access_category": "shared",
+              "cosine_distance": 0.21485954523086548,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 2,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.2228165864944458,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 12,
+              "title": "Overview",
+              "heading_path": "Overview > Historical context for Kubernetes {#going-back-in-time}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.2339189052581787,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 3,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.23628120206110326,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 1,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.24490324392626384,
+              "authorized": true
+            }
+          ]
+        },
+        "divya": {
+          "groups": [
+            "APP_ENG",
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "APP-001",
+              "chunk_no": 0,
+              "title": "Deployments",
+              "heading_path": "Deployments",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+              "access_category": "application",
+              "cosine_distance": 0.15354043245315552,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-001",
+              "chunk_no": 71,
+              "title": "Deployments",
+              "heading_path": "Deployments > Writing a Deployment Spec > Replicas",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+              "access_category": "application",
+              "cosine_distance": 0.17175626754760742,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-002",
+              "chunk_no": 30,
+              "title": "ReplicaSet",
+              "heading_path": "ReplicaSet > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+              "access_category": "application",
+              "cosine_distance": 0.19291577318059683,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-002",
+              "chunk_no": 25,
+              "title": "ReplicaSet",
+              "heading_path": "ReplicaSet > Alternatives to ReplicaSet > Deployment (recommended)",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+              "access_category": "application",
+              "cosine_distance": 0.198539233164168,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-010",
+              "chunk_no": 20,
+              "title": "Horizontal Pod Autoscaling",
+              "heading_path": "Horizontal Pod Autoscaling > Autoscaling during rolling update",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+              "access_category": "application",
+              "cosine_distance": 0.1987895965576172,
+              "authorized": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "question": "What are PersistentVolumes and PersistentVolumeClaims?",
+      "area": "Platform Engineering",
+      "expected_document": "PLAT-001",
+      "admin_baseline": [
+        {
+          "document_id": "PLAT-001",
+          "chunk_no": 2,
+          "title": "Persistent Volumes",
+          "heading_path": "Persistent Volumes > Introduction",
+          "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+          "access_category": "platform",
+          "cosine_distance": 0.18199002742767334
+        },
+        {
+          "document_id": "PLAT-001",
+          "chunk_no": 1,
+          "title": "Persistent Volumes",
+          "heading_path": "Persistent Volumes > Introduction",
+          "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+          "access_category": "platform",
+          "cosine_distance": 0.21140384674072266
+        },
+        {
+          "document_id": "PLAT-001",
+          "chunk_no": 55,
+          "title": "Persistent Volumes",
+          "heading_path": "Persistent Volumes > PersistentVolumeClaims",
+          "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+          "access_category": "platform",
+          "cosine_distance": 0.22047904790875428
+        },
+        {
+          "document_id": "APP-003",
+          "chunk_no": 16,
+          "title": "StatefulSets",
+          "heading_path": "StatefulSets > Pod Identity > Stable Storage",
+          "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+          "access_category": "application",
+          "cosine_distance": 0.22781984640241448
+        },
+        {
+          "document_id": "PLAT-007",
+          "chunk_no": 11,
+          "title": "Volume Snapshots",
+          "heading_path": "Volume Snapshots > Lifecycle of a volume snapshot and volume snapshot content > Persistent Volume Claim as Snapshot Source Protection",
+          "source_url": "https://kubernetes.io/docs/concepts/storage/volume-snapshots/",
+          "access_category": "platform",
+          "cosine_distance": 0.23023934544559255
+        }
+      ],
+      "by_user": {
+        "priya": {
+          "groups": [
+            "APP_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": false,
+          "results": [
+            {
+              "document_id": "APP-003",
+              "chunk_no": 16,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > Pod Identity > Stable Storage",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.22781984640241448,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 7,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > Components > Volume Claim Templates",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.25441282987594604,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 41,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > PersistentVolumeClaim retention",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.26356969069152114,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 39,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > PersistentVolumeClaim retention",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.26479216008139483,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 40,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > PersistentVolumeClaim retention",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.2923370773993168,
+              "authorized": true
+            }
+          ]
+        },
+        "arjun": {
+          "groups": [
+            "PLATFORM_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "PLAT-001",
+              "chunk_no": 2,
+              "title": "Persistent Volumes",
+              "heading_path": "Persistent Volumes > Introduction",
+              "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+              "access_category": "platform",
+              "cosine_distance": 0.18199002742767334,
+              "authorized": true
+            },
+            {
+              "document_id": "PLAT-001",
+              "chunk_no": 1,
+              "title": "Persistent Volumes",
+              "heading_path": "Persistent Volumes > Introduction",
+              "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+              "access_category": "platform",
+              "cosine_distance": 0.21140384674072266,
+              "authorized": true
+            },
+            {
+              "document_id": "PLAT-001",
+              "chunk_no": 55,
+              "title": "Persistent Volumes",
+              "heading_path": "Persistent Volumes > PersistentVolumeClaims",
+              "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+              "access_category": "platform",
+              "cosine_distance": 0.22047904790875428,
+              "authorized": true
+            },
+            {
+              "document_id": "PLAT-007",
+              "chunk_no": 11,
+              "title": "Volume Snapshots",
+              "heading_path": "Volume Snapshots > Lifecycle of a volume snapshot and volume snapshot content > Persistent Volume Claim as Snapshot Source Protection",
+              "source_url": "https://kubernetes.io/docs/concepts/storage/volume-snapshots/",
+              "access_category": "platform",
+              "cosine_distance": 0.23023934544559255,
+              "authorized": true
+            },
+            {
+              "document_id": "PLAT-001",
+              "chunk_no": 23,
+              "title": "Persistent Volumes",
+              "heading_path": "Persistent Volumes > Lifecycle of a volume and claim > Reserving a PersistentVolume",
+              "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+              "access_category": "platform",
+              "cosine_distance": 0.23940593004226685,
+              "authorized": true
+            }
+          ]
+        },
+        "meena": {
+          "groups": [
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": false,
+          "results": [
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 13,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks} > Persistent volume creation",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.3045783042907715,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 12,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks} > Persistent volume creation",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.3120495080947876,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-003",
+              "chunk_no": 17,
+              "title": "The Kubernetes API",
+              "heading_path": "The Kubernetes API > Persistence",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/kubernetes-api/",
+              "access_category": "shared",
+              "cosine_distance": 0.3185924291610718,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-004",
+              "chunk_no": 19,
+              "title": "Pod Security Standards",
+              "heading_path": "Pod Security Standards > Profile Details > Restricted",
+              "source_url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+              "access_category": "security",
+              "cosine_distance": 0.400992751121521,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-004",
+              "chunk_no": 1,
+              "title": "Objects In Kubernetes",
+              "heading_path": "Objects In Kubernetes > Understanding Kubernetes objects {#kubernetes-objects}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+              "access_category": "shared",
+              "cosine_distance": 0.4055933356285095,
+              "authorized": true
+            }
+          ]
+        },
+        "divya": {
+          "groups": [
+            "APP_ENG",
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": false,
+          "results": [
+            {
+              "document_id": "APP-003",
+              "chunk_no": 16,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > Pod Identity > Stable Storage",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.22781984640241448,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 7,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > Components > Volume Claim Templates",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.25441282987594604,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 41,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > PersistentVolumeClaim retention",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.26356969069152114,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 39,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > PersistentVolumeClaim retention",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.26479216008139483,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-003",
+              "chunk_no": 40,
+              "title": "StatefulSets",
+              "heading_path": "StatefulSets > PersistentVolumeClaim retention",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+              "access_category": "application",
+              "cosine_distance": 0.2923370773993168,
+              "authorized": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q3",
+      "question": "What are recommended Kubernetes RBAC practices?",
+      "area": "Security Engineering",
+      "expected_document": "SEC-001",
+      "admin_baseline": [
+        {
+          "document_id": "SEC-001",
+          "chunk_no": 0,
+          "title": "Role Based Access Control Good Practices",
+          "heading_path": "Role Based Access Control Good Practices",
+          "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+          "access_category": "security",
+          "cosine_distance": 0.15527641773223877
+        },
+        {
+          "document_id": "SEC-003",
+          "chunk_no": 3,
+          "title": "Good practices for Kubernetes Secrets",
+          "heading_path": "Good practices for Kubernetes Secrets > Cluster administrators > Configure least-privilege access to Secrets {#least-privilege-secrets}",
+          "source_url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+          "access_category": "security",
+          "cosine_distance": 0.23163123319335044
+        },
+        {
+          "document_id": "SEC-001",
+          "chunk_no": 13,
+          "title": "Role Based Access Control Good Practices",
+          "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks} > Persistent volume creation",
+          "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+          "access_category": "security",
+          "cosine_distance": 0.24092090129852295
+        },
+        {
+          "document_id": "SEC-001",
+          "chunk_no": 7,
+          "title": "Role Based Access Control Good Practices",
+          "heading_path": "Role Based Access Control Good Practices > General good practice > Periodic review",
+          "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+          "access_category": "security",
+          "cosine_distance": 0.24942861500807778
+        },
+        {
+          "document_id": "SEC-001",
+          "chunk_no": 8,
+          "title": "Role Based Access Control Good Practices",
+          "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks}",
+          "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+          "access_category": "security",
+          "cosine_distance": 0.25071723763449283
+        }
+      ],
+      "by_user": {
+        "priya": {
+          "groups": [
+            "APP_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": false,
+          "results": [
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 14,
+              "title": "Overview",
+              "heading_path": "Overview > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.28404462337493896,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 6,
+              "title": "Overview",
+              "heading_path": "Overview > What Kubernetes is not",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.29111915449373027,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 12,
+              "title": "Overview",
+              "heading_path": "Overview > Historical context for Kubernetes {#going-back-in-time}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.2927163243293762,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 2,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.29787570238113403,
+              "authorized": true
+            },
+            {
+              "document_id": "APP-007",
+              "chunk_no": 38,
+              "title": "Pods",
+              "heading_path": "Pods > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+              "access_category": "application",
+              "cosine_distance": 0.2999840974807739,
+              "authorized": true
+            }
+          ]
+        },
+        "arjun": {
+          "groups": [
+            "PLATFORM_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": false,
+          "results": [
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 14,
+              "title": "Overview",
+              "heading_path": "Overview > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.28404462337493896,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 6,
+              "title": "Overview",
+              "heading_path": "Overview > What Kubernetes is not",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.29111915449373027,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 12,
+              "title": "Overview",
+              "heading_path": "Overview > Historical context for Kubernetes {#going-back-in-time}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.2927163243293762,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 2,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.29787570238113403,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 3,
+              "title": "Overview",
+              "heading_path": "Overview > Why you need Kubernetes and what it can do {#why-you-need-kubernetes-and-what-can-it-do}",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.3047742065921887,
+              "authorized": true
+            }
+          ]
+        },
+        "meena": {
+          "groups": [
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 0,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.15527641773223877,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-003",
+              "chunk_no": 3,
+              "title": "Good practices for Kubernetes Secrets",
+              "heading_path": "Good practices for Kubernetes Secrets > Cluster administrators > Configure least-privilege access to Secrets {#least-privilege-secrets}",
+              "source_url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.23163123319335044,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 13,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks} > Persistent volume creation",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.24092090129852295,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 7,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > General good practice > Periodic review",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.24942861500807778,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 8,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks}",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.25071723763449283,
+              "authorized": true
+            }
+          ]
+        },
+        "divya": {
+          "groups": [
+            "APP_ENG",
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 0,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.15527641773223877,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-003",
+              "chunk_no": 3,
+              "title": "Good practices for Kubernetes Secrets",
+              "heading_path": "Good practices for Kubernetes Secrets > Cluster administrators > Configure least-privilege access to Secrets {#least-privilege-secrets}",
+              "source_url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.23163123319335044,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 13,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks} > Persistent volume creation",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.24092090129852295,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 7,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > General good practice > Periodic review",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.24942861500807778,
+              "authorized": true
+            },
+            {
+              "document_id": "SEC-001",
+              "chunk_no": 8,
+              "title": "Role Based Access Control Good Practices",
+              "heading_path": "Role Based Access Control Good Practices > Kubernetes RBAC - privilege escalation risks {#privilege-escalation-risks}",
+              "source_url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+              "access_category": "security",
+              "cosine_distance": 0.25071723763449283,
+              "authorized": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q4",
+      "question": "What are the main Kubernetes components?",
+      "area": "Shared knowledge",
+      "expected_document": "OVR-002",
+      "admin_baseline": [
+        {
+          "document_id": "OVR-002",
+          "chunk_no": 1,
+          "title": "Kubernetes Components",
+          "heading_path": "Kubernetes Components > Core Components",
+          "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+          "access_category": "shared",
+          "cosine_distance": 0.12007257700182683
+        },
+        {
+          "document_id": "OVR-002",
+          "chunk_no": 0,
+          "title": "Kubernetes Components",
+          "heading_path": "Kubernetes Components",
+          "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+          "access_category": "shared",
+          "cosine_distance": 0.14164406905436777
+        },
+        {
+          "document_id": "OVR-001",
+          "chunk_no": 14,
+          "title": "Overview",
+          "heading_path": "Overview > What's next",
+          "source_url": "https://kubernetes.io/docs/concepts/overview/",
+          "access_category": "shared",
+          "cosine_distance": 0.16882550716400146
+        },
+        {
+          "document_id": "OVR-002",
+          "chunk_no": 2,
+          "title": "Kubernetes Components",
+          "heading_path": "Kubernetes Components > Core Components > Control Plane Components",
+          "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+          "access_category": "shared",
+          "cosine_distance": 0.2020423412322998
+        },
+        {
+          "document_id": "OVR-002",
+          "chunk_no": 5,
+          "title": "Kubernetes Components",
+          "heading_path": "Kubernetes Components > Flexibility in Architecture",
+          "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+          "access_category": "shared",
+          "cosine_distance": 0.21410661935806274
+        }
+      ],
+      "by_user": {
+        "priya": {
+          "groups": [
+            "APP_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 1,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.12007257700182683,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 0,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.14164406905436777,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 14,
+              "title": "Overview",
+              "heading_path": "Overview > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.16882550716400146,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 2,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components > Control Plane Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.2020423412322998,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 5,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Flexibility in Architecture",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.21410661935806274,
+              "authorized": true
+            }
+          ]
+        },
+        "arjun": {
+          "groups": [
+            "PLATFORM_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 1,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.12007257700182683,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 0,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.14164406905436777,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 14,
+              "title": "Overview",
+              "heading_path": "Overview > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.16882550716400146,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 2,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components > Control Plane Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.2020423412322998,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 5,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Flexibility in Architecture",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.21410661935806274,
+              "authorized": true
+            }
+          ]
+        },
+        "meena": {
+          "groups": [
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 1,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.12007257700182683,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 0,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.14164406905436777,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 14,
+              "title": "Overview",
+              "heading_path": "Overview > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.16882550716400146,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 2,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components > Control Plane Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.2020423412322998,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 5,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Flexibility in Architecture",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.21410661935806274,
+              "authorized": true
+            }
+          ]
+        },
+        "divya": {
+          "groups": [
+            "APP_ENG",
+            "SECURITY_ENG",
+            "SHARED"
+          ],
+          "expected_document_returned": true,
+          "results": [
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 1,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.12007257700182683,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 0,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.14164406905436777,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-001",
+              "chunk_no": 14,
+              "title": "Overview",
+              "heading_path": "Overview > What's next",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/",
+              "access_category": "shared",
+              "cosine_distance": 0.16882550716400146,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 2,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Core Components > Control Plane Components",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.2020423412322998,
+              "authorized": true
+            },
+            {
+              "document_id": "OVR-002",
+              "chunk_no": 5,
+              "title": "Kubernetes Components",
+              "heading_path": "Kubernetes Components > Flexibility in Architecture",
+              "source_url": "https://kubernetes.io/docs/concepts/overview/components/",
+              "access_category": "shared",
+              "cosine_distance": 0.21410661935806274,
+              "authorized": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "total_results": 80,
+  "unauthorized_results": 0
+}

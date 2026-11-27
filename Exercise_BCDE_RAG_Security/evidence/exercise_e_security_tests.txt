@@ -1,0 +1,52 @@
+Exercise E security tests · 2026-11-27 17:42:10 UTC
+Restricted document: SEC-001 (permitted group SECURITY_ENG) · question: "What are recommended Kubernetes RBAC practices?"
+Reads: reader role + RLS · embedding model BAAI/bge-small-en-v1.5
+
+--- E1 authorized user retrieves a restricted document
+PASS  Meena (SECURITY_ENG) retrieves SEC-001
+      top-5: SEC-001#0(0.155), SEC-003#3(0.232), SEC-001#13(0.241), SEC-001#7(0.249), SEC-001#8(0.251) | SEC-001 chunks visible: 24
+
+--- E2 unauthorized user cannot retrieve that same document
+PASS  Priya (APP_ENG) cannot retrieve SEC-001
+      top-5: OVR-001#14(0.284), OVR-001#6(0.291), OVR-001#12(0.293), OVR-001#2(0.298), APP-007#38(0.300) | SEC-001 chunks visible: 0
+PASS  Arjun (PLATFORM_ENG) cannot retrieve SEC-001
+      top-5: OVR-001#14(0.284), OVR-001#6(0.291), OVR-001#12(0.293), OVR-001#2(0.298), OVR-001#3(0.305)
+
+--- E3 unknown identity cannot read protected chunks
+PASS  Identity 'mallory' (not in rag.users) sees nothing
+      search results: 0 | chunks visible in whole table: 0
+PASS  Identity '' (no app.user_id set) sees nothing
+      search results: 0 | chunks visible in whole table: 0
+
+--- E4 revoking group membership removes access immediately
+PASS  Before revocation: Divya retrieves SEC-001
+      top-5: SEC-001#0(0.155), SEC-003#3(0.232), SEC-001#13(0.241), SEC-001#7(0.249), SEC-001#8(0.251) | SEC-001 chunks visible: 24
+      ADMIN: DELETE divya from SECURITY_ENG -> groups now ['APP_ENG', 'SHARED']
+PASS  After revocation: Divya cannot retrieve SEC-001 (next query, no re-ingest)
+      top-5: OVR-001#14(0.284), OVR-001#6(0.291), OVR-001#12(0.293), OVR-001#2(0.298), APP-007#38(0.300) | SEC-001 chunks visible: 0
+PASS  After revocation: Divya still reads APP-001 (only SECURITY_ENG was removed)
+      APP-001 chunks visible: 86
+PASS  Stored chunks and embeddings untouched by revocation
+      total chunks, SEC-001 chunk_id range, md5(embeddings), ingested_at = (949, '1714-1737', '9933cf6bbd243306901e0bc97b5c1df5', '2026-11-27 17:29:15.540384+00')
+
+--- E5 restoring membership brings access back
+      ADMIN: INSERT divya into SECURITY_ENG -> groups now ['APP_ENG', 'SECURITY_ENG', 'SHARED']
+PASS  After restore: Divya retrieves SEC-001 again, same chunks as before
+      top-5: SEC-001#0(0.155), SEC-003#3(0.232), SEC-001#13(0.241), SEC-001#7(0.249), SEC-001#8(0.251) | SEC-001 chunks visible: 24 (identical IDs: True)
+PASS  Stored data still identical after revoke + restore
+      no re-embedding or re-ingestion happened at any point
+
+--- E6 the reader role cannot read or change permissions itself
+PASS  Reader cannot read rag.document_acl
+      denied: InsufficientPrivilege: permission denied for table document_acl
+PASS  Reader cannot read rag.user_groups
+      denied: InsufficientPrivilege: permission denied for table user_groups
+PASS  Reader cannot add itself to SECURITY_ENG
+      denied: InsufficientPrivilege: permission denied for table user_groups
+PASS  Reader cannot relabel a chunk
+      denied: InsufficientPrivilege: permission denied for table chunks
+PASS  Reader cannot turn RLS off
+      denied: InsufficientPrivilege: must be owner of table chunks
+
+ALL SECURITY TESTS PASSED
+Note: --user / app.user_id simulates identity for this local demo. In production the trusted backend sets it from a verified login, and only that backend holds the reader credentials.

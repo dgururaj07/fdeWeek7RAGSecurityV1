@@ -1,0 +1,6 @@
+[
+  {"user_id": "priya", "display_name": "Priya", "groups": ["APP_ENG", "SHARED"]},
+  {"user_id": "arjun", "display_name": "Arjun", "groups": ["PLATFORM_ENG", "SHARED"]},
+  {"user_id": "meena", "display_name": "Meena", "groups": ["SECURITY_ENG", "SHARED"]},
+  {"user_id": "divya", "display_name": "Divya", "groups": ["APP_ENG", "SECURITY_ENG", "SHARED"]}
+]

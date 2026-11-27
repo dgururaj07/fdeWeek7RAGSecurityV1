@@ -1,0 +1,6 @@
+# Exercise A — chunking comparison. Python 3.13, root .venv.
+# clean.py uses only the standard library.
+langchain-text-splitters>=0.3,<2      # recursive + Markdown header splitters
+langchain-experimental>=0.3,<1        # SemanticChunker
+langchain-huggingface>=0.1,<2         # HuggingFaceEmbeddings wrapper for the semantic method
+sentence-transformers>=3,<6           # runs BAAI/bge-small-en-v1.5 locally (pulls in torch)

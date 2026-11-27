@@ -1,0 +1,15 @@
+rag.chunks  RLS enabled=True  forced=True
+policy      chunks_visible_to_user_groups FOR SELECT USING (document_id IN ( SELECT rag.allowed_document_ids() AS allowed_document_ids))
+role        k8s_rag_reader  superuser=False  bypassrls=False
+
+identity            application       platform       security         shared         total  result
+--------------------------------------------------------------------------------------------------
+priya               10 docs/490              -              -      5 docs/72     562 chunks  PASS
+arjun                         -    10 docs/274              -      5 docs/72     346 chunks  PASS
+meena                         -              -     5 docs/113      5 docs/72     185 chunks  PASS
+divya               10 docs/490              -     5 docs/113      5 docs/72     675 chunks  PASS
+unknown-person                -              -              -              -       0 chunks  PASS
+(none)                        -              -              -              -       0 chunks  PASS
+
+cells = documents/chunks visible per access category; "-" = nothing visible
+ALL ACCESS CHECKS PASSED
